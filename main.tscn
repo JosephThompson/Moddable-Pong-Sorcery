@@ -1,0 +1,52 @@
+[gd_scene load_steps=13 format=3 uid="uid://bel3lwsvc2uc3"]
+
+[ext_resource type="PackedScene" uid="uid://s7enbp56f256" path="res://components/paddles/basic_paddle.tscn" id="1_xxpg5"]
+[ext_resource type="Texture2D" uid="uid://d38lyeniydu2t" path="res://assets/textures/spaces/bg.png" id="2_kek77"]
+[ext_resource type="PackedScene" uid="uid://cg1m4evi8c35o" path="res://components/other/spawner.tscn" id="3_spct4"]
+[ext_resource type="PackedScene" uid="uid://bn368pidqsqgs" path="res://rules_goals/game_logic.tscn" id="3_umelw"]
+[ext_resource type="PackedScene" uid="uid://bis7afjjuwypq" path="res://hud.tscn" id="4_4868o"]
+[ext_resource type="Texture2D" uid="uid://f2kwv1e1sf0e" path="res://assets/textures/paddles/up_broom1.png" id="4_kek77"]
+[ext_resource type="PackedScene" uid="uid://cg8ibi18um3vg" path="res://spaces/basic_space.tscn" id="4_nvjpm"]
+[ext_resource type="PackedScene" uid="uid://c7l70grmkauij" path="res://components/balls/basic_ball.tscn" id="4_rffv2"]
+[ext_resource type="Texture2D" uid="uid://wvs656nirsa2" path="res://assets/textures/paddles/down_broom1.png" id="5_4c57u"]
+[ext_resource type="AudioStream" uid="uid://d2afo00iv5imo" path="res://assets/audio/twinkle-twinkle-little-star-vocalista-main-version-40769-01-46.mp3" id="10_4c57u"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_guyqd"]
+size = Vector2(10, 1080)
+
+[sub_resource type="SystemFont" id="SystemFont_24cl0"]
+
+[node name="Main" type="Node2D"]
+metadata/_edit_vertical_guides_ = [-933.0]
+
+[node name="BasicSpace" parent="." instance=ExtResource("4_nvjpm")]
+background_texture = ExtResource("2_kek77")
+
+[node name="BasicPaddleLeft" parent="." instance=ExtResource("1_xxpg5")]
+position = Vector2(64, 512)
+texture = ExtResource("4_kek77")
+tint = Color(0.9379452, 0.9823013, 0.9596546, 1)
+
+[node name="BasicPaddleRight" parent="." instance=ExtResource("1_xxpg5")]
+position = Vector2(1856, 512)
+player = 1
+texture = ExtResource("5_4c57u")
+tint = Color(0.94012266, 0.7768953, 0.9445323, 1)
+
+[node name="BallSpawner" parent="." groups=["ball spawners"] instance=ExtResource("3_spct4")]
+position = Vector2(967, 531)
+spawn_area = SubResource("RectangleShape2D_guyqd")
+life_time = 0.0
+
+[node name="BasicBall" parent="BallSpawner" instance=ExtResource("4_rffv2")]
+texture = null
+
+[node name="GameLogic" parent="." instance=ExtResource("3_umelw")]
+
+[node name="HUD" parent="." instance=ExtResource("4_4868o")]
+color = Color(0.9262475, 0.59485847, 0.1741398, 1)
+font = SubResource("SystemFont_24cl0")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("10_4c57u")
+autoplay = true
